@@ -1,1 +1,674 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscripción a Veterinaria 2027 · FAZyV UNT</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: #17342b;
+      background: #edf3ef;
+      --verde: #16533d;
+      --verde-oscuro: #103a2c;
+      --muted: #496357;
+      --borde: #bacdc1;
+      --error: #8f3026;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid #328265; outline-offset: 3px; }
+    .institucion {
+      background: var(--verde-oscuro);
+      color: #fff;
+      padding: 1rem 1.25rem;
+      font-size: .875rem;
+    }
+    .institucion div, main { width: min(100%, 710px); margin-inline: auto; }
+    .institucion strong { display: block; }
+    .institucion span { color: #c6ddd2; }
+    main { margin-block: clamp(1rem, 4vw, 2.75rem); padding-inline: 12px; }
+    .tarjeta {
+      background: #fff;
+      border: 1px solid #d1dfd5;
+      border-radius: 17px;
+      box-shadow: 0 14px 38px #143c2c0c;
+      padding: clamp(1rem, 4.5vw, 2.25rem);
+    }
+    h1, h2 { margin: 0 0 .5rem; line-height: 1.16; letter-spacing: -.025em; }
+    h1 { font-size: clamp(1.75rem, 5vw, 2.35rem); }
+    h2 { font-size: 1.3rem; }
+    p { margin: 0 0 .8rem; line-height: 1.5; }
+    .ciclo { margin-bottom: .35rem; font-weight: 700; color: var(--verde); font-size: .85rem; }
+    .indicador { margin: 1.35rem 0; padding-bottom: 1.1rem; border-bottom: 1px solid #dce7df; }
+    .indicador label { display: block; color: var(--verde); margin-bottom: .45rem; font-size: .9rem; }
+    progress { display: block; width: 100%; height: .5rem; accent-color: var(--verde); border: 0; }
+    .etapas { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; list-style: none; margin: .5rem 0 0; padding: 0; font-size: .8rem; color: var(--muted); }
+    .etapas [aria-current] { color: var(--verde-oscuro); font-weight: 750; }
+    .ayuda, .detalle { color: var(--muted); font-size: .9rem; }
+    .campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-top: 1rem; }
+    .ancho { grid-column: 1 / -1; }
+    label { font-size: .92rem; font-weight: 680; }
+    .campo label { display: block; margin-bottom: .35rem; }
+    .campo input {
+      width: 100%;
+      min-height: 44px;
+      padding: .6rem .65rem;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      background: #fafcfb;
+      color: inherit;
+      font: inherit;
+    }
+    .campo input:user-invalid { border-color: var(--error); }
+    .campo .ayuda { margin: .3rem 0 0; }
+    fieldset { margin: 1rem 0 0; padding: 0; border: 0; min-width: 0; }
+    legend { padding: 0; font-weight: 700; margin-bottom: .5rem; }
+    .opcion { display: flex; align-items: center; min-height: 44px; gap: .7rem; padding: .55rem .7rem; border: 1px solid #d6e2da; border-radius: 8px; margin-bottom: .45rem; cursor: pointer; }
+    .opcion input { width: 1.12rem; height: 1.12rem; flex: 0 0 auto; margin: 0; accent-color: var(--verde); }
+    .opcion.todas { background: #eaf4ee; border-color: #a9c6b5; }
+    .opcion:has(input:checked) { background: #edf6f0; }
+    .opcion:has(input:disabled) { cursor: default; }
+    .condiciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+    .aviso-recursantes {
+      margin: .9rem 0 1rem;
+      padding: .85rem 1rem;
+      border: 2px solid #a46b28;
+      border-radius: 9px;
+      background: #fff6e5;
+      color: #543511;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .aviso-recursantes strong { display: block; font-size: 1.05rem; }
+    .aviso-recursantes p { margin: .35rem 0 0; }
+    .botones { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: flex-end; margin-top: 1.35rem; }
+    button {
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--verde);
+      padding: .62rem 1rem;
+      background: var(--verde);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: var(--verde-oscuro); }
+    button.secundario { background: #fff; color: var(--verde); }
+    button.secundario:hover { background: #edf6f0; }
+    button:disabled { opacity: .65; cursor: default; }
+    .archivo { padding: .8rem; border: 1px dashed #8caa9a; border-radius: 10px; background: #f8fbf9; }
+    .archivo input { padding: .45rem; background: #fff; font-size: .9rem; }
+    .archivo img { display: block; max-width: 100%; max-height: 210px; margin: .6rem auto; object-fit: contain; }
+    .aviso { padding: .65rem .7rem; border-radius: 8px; margin-top: .7rem; background: #eef5f0; font-size: .9rem; }
+    .aviso p { margin: 0; }
+    .aviso label { margin-top: .4rem; font-weight: 600; }
+    .aviso[data-estado="dudoso"], .aviso[data-estado="pendiente"] { background: #fff3dd; color: #683c13; }
+    .mensaje { margin: .65rem 0 0; font-size: .91rem; }
+    .mensaje[data-error] { color: var(--error); }
+    .resumen { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1rem; }
+    .resumen div { padding: .45rem 0; border-bottom: 1px solid #dde8e1; min-width: 0; }
+    dt { color: var(--muted); font-size: .82rem; }
+    dd { margin: .15rem 0 0; overflow-wrap: anywhere; font-weight: 650; }
+    .numero { font-size: 1.3rem; color: var(--verde-oscuro); }
+    .materias { padding-left: 1.2rem; line-height: 1.5; }
+    @media (max-width: 500px) {
+      .campos, .resumen { grid-template-columns: 1fr; }
+      .botones button { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="institucion"><div>
+    <strong>Facultad de Agronomía, Zootecnia y Veterinaria</strong>
+    <span>Universidad Nacional de Tucumán</span>
+  </div></header>
+  <main>
+    <section class="tarjeta" id="inscripcion" aria-labelledby="titulo">
+      <p class="ciclo">Ciclo Lectivo 2027</p>
+      <h1 id="titulo">Inscripción a Veterinaria</h1>
+      <div class="indicador">
+        <label id="texto-paso" for="avance" aria-live="polite">Paso 1 de 3</label>
+        <progress id="avance" value="1" max="3">1 de 3</progress>
+        <ol class="etapas">
+          <li aria-current="step">Datos personales</li><li>Materias</li><li>Comprobante</li>
+        </ol>
+      </div>
 
+      <form id="formulario">
+        <input id="solicitudId" name="solicitudId" type="hidden">
+        <section class="paso" aria-labelledby="titulo-personales">
+          <h2 id="titulo-personales" tabindex="-1">Datos personales</h2>
+          <p class="ayuda">Completá todos los campos para continuar.</p>
+          <div class="campos">
+            <div class="campo">
+              <label for="dni">DNI / Documento</label>
+              <input id="dni" name="dni" inputmode="numeric" maxlength="10" pattern="[0-9]{7,10}" aria-describedby="ayuda-dni" required>
+              <p id="ayuda-dni" class="ayuda">De 7 a 10 dígitos, sin puntos.</p>
+            </div>
+            <div class="campo">
+              <label for="email">Correo electrónico</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            </div>
+            <div class="campo">
+              <label for="apellido">Apellido</label>
+              <input id="apellido" name="apellido" autocomplete="family-name" minlength="2" maxlength="40" required>
+            </div>
+            <div class="campo">
+              <label for="nombre">Nombre</label>
+              <input id="nombre" name="nombre" autocomplete="given-name" minlength="2" maxlength="40" required>
+            </div>
+            <div class="campo">
+              <label for="telefono">Teléfono</label>
+              <input id="telefono" name="telefono" type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="15" pattern="[0-9]{8,15}" aria-describedby="ayuda-telefono" required>
+              <p id="ayuda-telefono" class="ayuda">De 8 a 15 dígitos.</p>
+            </div>
+            <div class="campo">
+              <label for="direccion">Dirección / Domicilio</label>
+              <input id="direccion" name="direccion" autocomplete="street-address" maxlength="180" required>
+            </div>
+            <div class="campo">
+              <label for="provincia">Provincia</label>
+              <input id="provincia" name="provincia" autocomplete="address-level1" maxlength="100" required>
+            </div>
+            <div class="campo">
+              <label for="localidad">Localidad</label>
+              <input id="localidad" name="localidad" autocomplete="address-level2" maxlength="100" required>
+            </div>
+            <div class="campo ancho">
+              <label for="esc_egreso">Escuela de egreso</label>
+              <input id="esc_egreso" name="esc_egreso" maxlength="180" required>
+            </div>
+          </div>
+          <div class="botones"><button type="button" data-siguiente>Continuar</button></div>
+        </section>
+
+        <section class="paso" aria-labelledby="titulo-materias" hidden>
+          <h2 id="titulo-materias" tabindex="-1">Materias a cursar</h2>
+          <fieldset>
+            <legend>Condición del alumno</legend>
+            <div class="condiciones">
+              <label class="opcion"><input id="condicion-ingresante" type="radio" name="condicion" value="Ingresante" required>Ingresante</label>
+              <label class="opcion"><input type="radio" name="condicion" value="Recursante">Recursante</label>
+            </div>
+          </fieldset>
+          <fieldset id="seleccion-materias" aria-describedby="cantidad-materias" disabled>
+            <legend>Materias del Módulo de Iniciación</legend>
+            <label class="opcion todas"><input id="todas" type="checkbox">Todas las materias</label>
+            <label class="opcion"><input type="checkbox" data-materia="matematica"><span>Introducción A La Matemática</span></label>
+            <label class="opcion"><input type="checkbox" data-materia="biologia_celular"><span>Introducción A La Biología Celular</span></label>
+            <label class="opcion"><input type="checkbox" data-materia="fisica_biologica"><span>Introducción A La Física Biológica</span></label>
+            <label class="opcion"><input type="checkbox" data-materia="quimica"><span>Introducción A La Química</span></label>
+            <label class="opcion"><input type="checkbox" data-materia="virtualizacion"><span>Introducción A La Virtualización</span></label>
+          </fieldset>
+          <p id="cantidad-materias" class="detalle" aria-live="polite"></p>
+          <div class="botones">
+            <button class="secundario" type="button" data-volver>Volver</button>
+            <button type="button" data-siguiente>Continuar</button>
+          </div>
+        </section>
+
+        <section class="paso" aria-labelledby="titulo-comprobante" hidden>
+          <h2 id="titulo-comprobante" tabindex="-1">Comprobante de pago</h2>
+          <aside class="aviso-recursantes" aria-labelledby="titulo-aviso-recursantes">
+            <strong id="titulo-aviso-recursantes">Importante para recursantes</strong>
+            <p>Si cursás una o más materias del Módulo de Iniciación, el pago del bono se realiza por transferencia bancaria. El mismo bono también es válido para la reinscripción a la carrera.</p>
+          </aside>
+          <div class="campos">
+            <div class="campo ancho">
+              <label for="cuit_origen">CUIT/CUIL del titular de la cuenta de origen</label>
+              <input id="cuit_origen" name="cuit_origen" inputmode="numeric" maxlength="13" aria-describedby="ayuda-cuit" required>
+              <p id="ayuda-cuit" class="ayuda">Ingresá los 11 dígitos, con o sin guiones, del titular de la cuenta desde la que se hizo la transferencia.</p>
+            </div>
+            <div class="campo">
+              <label for="fecha_transferencia">Fecha de la transferencia</label>
+              <input id="fecha_transferencia" name="fecha_transferencia" type="date" required>
+            </div>
+            <div class="campo">
+              <label for="monto">Monto transferido (ARS)</label>
+              <input id="monto" name="monto" type="number" value="60000" min="0.01" max="999999999" step="0.01" required>
+            </div>
+            <div class="campo ancho archivo">
+              <label for="comprobante">Imagen del comprobante</label>
+              <input id="comprobante" name="comprobante" type="file" accept="image/jpeg,image/png" aria-describedby="ayuda-imagen" required>
+              <p id="ayuda-imagen" class="ayuda">Adjuntá la imagen completa y legible en JPG, JPEG o PNG, de hasta 5 MB.</p>
+              <img id="imagen-previa" alt="Vista previa del comprobante adjunto" hidden>
+              <div id="aviso-ocr" class="aviso" hidden>
+                <p id="mensaje-ocr" aria-live="polite"></p>
+                <label id="confirmacion-ocr" hidden><input id="confirmado-ocr" type="checkbox"> Confirmo que la imagen corresponde a mi comprobante de pago.</label>
+              </div>
+            </div>
+          </div>
+          <div class="botones">
+            <button class="secundario" type="button" data-volver>Volver</button>
+            <button id="enviar" type="submit" disabled>Confirmar inscripción</button>
+          </div>
+        </section>
+        <p id="mensaje" class="mensaje" tabindex="-1" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="tarjeta" id="confirmacion" aria-labelledby="titulo-confirmacion" hidden>
+      <p class="ciclo">Veterinaria · Ciclo Lectivo 2027</p>
+      <h1 id="titulo-confirmacion" tabindex="-1">Inscripción registrada</h1>
+      <p>Número de inscripción <strong class="numero" id="numero"></strong></p>
+      <p>El comprobante quedó adjunto. El pago está sujeto a verificación bancaria y administrativa.</p>
+      <dl class="resumen" id="resumen"></dl>
+      <h2>Materias seleccionadas</h2>
+      <ul class="materias" id="resumen-materias"></ul>
+    </section>
+  </main>
+<script>
+  const URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbzV-A53d4gvi83X86TnbcPjevg0WSxK21P6mlYQKc7XwM9HHy1Ic-KOg-jRFktJvHdS/exec';
+  const porId = id => document.getElementById(id);
+  const formulario = porId('formulario');
+  const paneles = [...formulario.querySelectorAll('.paso')];
+  const etapas = [...document.querySelectorAll('.etapas li')];
+  const materias = [...formulario.querySelectorAll('[data-materia]')];
+  const todas = porId('todas');
+  const condicion = formulario.elements.namedItem('condicion');
+  const comprobante = porId('comprobante');
+  const imagen = porId('imagen-previa');
+  const enviar = porId('enviar');
+  const avisoOcr = porId('aviso-ocr');
+  const confirmarOcr = porId('confirmacion-ocr');
+  const confirmadoOcr = porId('confirmado-ocr');
+  const camposPersonales = [...paneles[0].querySelectorAll('input')];
+  let paso = 0;
+  let analisis = null;
+  let vistaPrevia = '';
+  let bibliotecaOcr;
+  let enviando = false;
+  let seleccionRecursante = new Set();
+
+  function informar(mensaje, error = false) {
+    const estado = porId('mensaje');
+    estado.textContent = mensaje;
+    estado.toggleAttribute('data-error', error);
+  }
+
+  function mostrarPaso(indice) {
+    paso = indice;
+    paneles.forEach((panel, i) => { panel.hidden = i !== indice; });
+    etapas.forEach((etapa, i) => {
+      if (i === indice) etapa.setAttribute('aria-current', 'step');
+      else etapa.removeAttribute('aria-current');
+    });
+    porId('avance').value = indice + 1;
+    porId('texto-paso').textContent = 'Paso ' + (indice + 1) + ' de 3';
+    informar('');
+    paneles[indice].querySelector('h2').focus();
+  }
+
+  function validarPersonales() {
+    for (const campo of camposPersonales) {
+      campo.value = campo.value.trim();
+      campo.setCustomValidity('');
+      if (['nombre', 'apellido'].includes(campo.name) && campo.value && !/^[a-zA-ZÀ-ÿ\s]{2,40}$/.test(campo.value)) {
+        campo.setCustomValidity('Ingresá entre 2 y 40 letras.');
+      }
+      if (campo.name === 'email' && campo.value && !/^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9.-]+$/.test(campo.value)) {
+        campo.setCustomValidity('Ingresá un correo electrónico válido.');
+      }
+      if (!campo.reportValidity()) return false;
+    }
+    return true;
+  }
+
+  for (const boton of formulario.querySelectorAll('[data-siguiente]')) {
+    boton.addEventListener('click', () => {
+      if (paso === 0 && !validarPersonales()) return;
+      if (paso === 1 && !validarMaterias()) return;
+      mostrarPaso(paso + 1);
+    });
+  }
+  for (const boton of formulario.querySelectorAll('[data-volver]')) {
+    boton.addEventListener('click', () => mostrarPaso(paso - 1));
+  }
+  formulario.addEventListener('input', evento => {
+    porId('solicitudId').value = '';
+    evento.target.setCustomValidity?.('');
+    informar('');
+  });
+
+  for (const materia of materias) {
+    const valor = document.createElement('input');
+    valor.type = 'hidden';
+    valor.name = materia.dataset.materia;
+    formulario.appendChild(valor);
+    materia.addEventListener('change', () => {
+      const clave = materia.dataset.materia;
+      if (materia.checked) seleccionRecursante.add(clave);
+      else seleccionRecursante.delete(clave);
+      actualizarMaterias();
+    });
+  }
+  for (const opcion of condicion) opcion.addEventListener('change', actualizarMaterias);
+  todas.addEventListener('change', () => {
+    seleccionRecursante = new Set(todas.checked ? materias.map(materia => materia.dataset.materia) : []);
+    actualizarMaterias();
+  });
+  function actualizarMaterias() {
+    const tipo = condicion.value;
+    porId('seleccion-materias').disabled = tipo !== 'Recursante';
+    for (const materia of materias) {
+      materia.checked = tipo === 'Ingresante' || (tipo === 'Recursante' && seleccionRecursante.has(materia.dataset.materia));
+      formulario.elements.namedItem(materia.dataset.materia).value = materia.checked ? '1' : '0';
+    }
+    const seleccionadas = materias.filter(materia => materia.checked).length;
+    todas.checked = seleccionadas === materias.length;
+    todas.indeterminate = seleccionadas > 0 && seleccionadas < materias.length;
+    const contador = seleccionadas + ' de ' + materias.length + ' materias seleccionadas.';
+    porId('cantidad-materias').textContent = tipo === 'Ingresante'
+      ? 'Como ingresante cursás las cinco materias.'
+      : tipo === 'Recursante' ? contador : 'Elegí tu condición para continuar.';
+  }
+
+  function validarMaterias() {
+    if (!condicion.value) {
+      informar('Indicá si sos ingresante o recursante.', true);
+      condicion[0].focus();
+      return false;
+    }
+    if (condicion.value === 'Recursante' && !seleccionRecursante.size) {
+      informar('Seleccioná al menos una materia para recursar.', true);
+      materias[0].focus();
+      return false;
+    }
+    return true;
+  }
+  actualizarMaterias();
+
+  const hoy = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'America/Argentina/Tucuman',
+    year: 'numeric', month: '2-digit', day: '2-digit'
+  }).format(new Date());
+  porId('fecha_transferencia').max = hoy;
+
+  function cuitValido(cuit) {
+    if (!/^\d{11}$/.test(cuit)) return false;
+    const pesos = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2];
+    const resto = 11 - pesos.reduce((suma, peso, i) => suma + Number(cuit[i]) * peso, 0) % 11;
+    return Number(cuit[10]) === (resto === 11 ? 0 : resto === 10 ? 9 : resto);
+  }
+
+  function actualizarEnvio() {
+    const permitido = analisis && analisis.archivo === comprobante.files[0] &&
+      (analisis.estado === 'reconocido' ||
+       (['dudoso', 'pendiente'].includes(analisis.estado) && confirmadoOcr.checked));
+    enviar.disabled = enviando || !permitido;
+  }
+
+  confirmadoOcr.addEventListener('change', actualizarEnvio);
+  comprobante.addEventListener('change', async () => {
+    if (analisis) clearTimeout(analisis.temporizador);
+    const anterior = analisis;
+    analisis = null;
+    if (anterior?.worker) anterior.worker.terminate().catch(() => {});
+    if (vistaPrevia) URL.revokeObjectURL(vistaPrevia);
+    vistaPrevia = '';
+    imagen.hidden = true;
+    imagen.removeAttribute('src');
+    avisoOcr.hidden = true;
+    confirmadoOcr.checked = false;
+    confirmarOcr.hidden = true;
+    comprobarArchivo('');
+    actualizarEnvio();
+
+    const archivo = comprobante.files[0];
+    if (!archivo) return;
+    if (!['image/jpeg', 'image/png'].includes(archivo.type)) {
+      comprobarArchivo('El comprobante debe ser JPG, JPEG o PNG.');
+      return;
+    }
+    if (!archivo.size || archivo.size > 5 * 1024 * 1024) {
+      comprobarArchivo('Adjuntá una imagen de hasta 5 MB.');
+      return;
+    }
+
+    const tarea = { archivo, estado: 'analizando', worker: null };
+    analisis = tarea;
+    vistaPrevia = URL.createObjectURL(archivo);
+    imagen.src = vistaPrevia;
+    try {
+      await imagen.decode();
+    } catch (_) {
+      if (analisis === tarea) {
+        analisis = null;
+        comprobarArchivo('La imagen no se puede abrir. Seleccioná otro archivo.');
+      }
+      return;
+    }
+    if (analisis !== tarea) return;
+    imagen.hidden = false;
+    iniciarOcr(tarea);
+  });
+
+  function comprobarArchivo(error) {
+    comprobante.setCustomValidity(error);
+    if (error) informar(error, true);
+  }
+
+  function cargarOcr() {
+    if (window.Tesseract) return Promise.resolve(window.Tesseract);
+    if (!bibliotecaOcr) {
+      bibliotecaOcr = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+        script.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error('OCR no disponible'));
+        script.onerror = reject;
+        document.head.appendChild(script);
+      }).catch(error => {
+        bibliotecaOcr = undefined;
+        throw error;
+      });
+    }
+    return bibliotecaOcr;
+  }
+
+  function actualizarOcr(tarea, estado, mensaje) {
+    if (analisis !== tarea) return;
+    tarea.estado = estado;
+    avisoOcr.hidden = false;
+    avisoOcr.dataset.estado = estado;
+    porId('mensaje-ocr').textContent = mensaje;
+    confirmarOcr.hidden = !['dudoso', 'pendiente'].includes(estado);
+    actualizarEnvio();
+  }
+
+  async function iniciarOcr(tarea) {
+    actualizarOcr(tarea, 'analizando', 'Analizando la imagen del comprobante…');
+    tarea.temporizador = setTimeout(() => {
+      actualizarOcr(tarea, 'pendiente', 'El análisis no terminó. Revisá la imagen y confirmala o reemplazala.');
+      if (tarea.worker) tarea.worker.terminate().catch(() => {});
+    }, 45000);
+
+    try {
+      const escala = Math.min(1, 1600 / Math.max(imagen.naturalWidth, imagen.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(imagen.naturalWidth * escala));
+      canvas.height = Math.max(1, Math.round(imagen.naturalHeight * escala));
+      const contexto = canvas.getContext('2d');
+      contexto.fillStyle = '#fff';
+      contexto.fillRect(0, 0, canvas.width, canvas.height);
+      contexto.drawImage(imagen, 0, 0, canvas.width, canvas.height);
+      const motor = await cargarOcr();
+      if (analisis !== tarea || tarea.estado !== 'analizando') return;
+      tarea.worker = await motor.createWorker('spa', 1, {
+        workerPath: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',
+        corePath: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',
+        langPath: 'https://tessdata.projectnaptha.com/4.0.0_best'
+      });
+      if (analisis !== tarea || tarea.estado !== 'analizando') return;
+      const resultado = await tarea.worker.recognize(canvas);
+      if (analisis !== tarea || tarea.estado !== 'analizando') return;
+      if (pareceComprobante(resultado.data.text)) {
+        actualizarOcr(tarea, 'reconocido', 'La imagen contiene datos compatibles con un comprobante. El pago se verificará por separado.');
+      } else {
+        actualizarOcr(tarea, 'dudoso', 'No pudimos reconocer claramente el comprobante. Revisá la imagen y confirmala o reemplazala.');
+      }
+    } catch (_) {
+      if (tarea.estado === 'analizando') {
+        actualizarOcr(tarea, 'pendiente', 'El análisis automático no está disponible. Revisá la imagen y confirmala o reemplazala.');
+      }
+    } finally {
+      clearTimeout(tarea.temporizador);
+      if (tarea.worker) tarea.worker.terminate().catch(() => {});
+    }
+  }
+
+  function pareceComprobante(texto) {
+    const t = texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const operacion = /transferencia|transferiste|transferido|enviaste|envio de dinero|comprobante de pago|payment/.test(t);
+    const contexto = /cbu|cvu|cuit|cuil|destinatario|beneficiario|cuenta|operacion|mercado pago|banco|alias/.test(t);
+    const monto = /(?:\$|ars|importe|monto|total)\s*[:\s]*\$?\s*\d/.test(t);
+    const fecha = /\b\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}\b|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}\s+(?:de\s+)?(?:ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)/.test(t);
+    return operacion && contexto && (monto || fecha);
+  }
+
+  function mostrarConfirmacion(numero, datos, elegidas) {
+    const resumen = porId('resumen');
+    const transferencia = datos.get('fecha_transferencia').split('-').reverse().join('/');
+    const monto = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' }).format(datos.get('monto'));
+    const detalles = [
+      ['Apellido y nombre', datos.get('apellido') + ', ' + datos.get('nombre')],
+      ['Condición del alumno', datos.get('condicion')], ['DNI', datos.get('dni')],
+      ['Correo electrónico', datos.get('email')],
+      ['Teléfono', datos.get('telefono')], ['Domicilio', datos.get('direccion')],
+      ['Localidad y provincia', datos.get('localidad') + ', ' + datos.get('provincia')],
+      ['Escuela de egreso', datos.get('esc_egreso')], ['CUIT/CUIL de origen', datos.get('cuit_origen')],
+      ['Fecha de transferencia', transferencia], ['Monto declarado', monto], ['Comprobante', datos.get('comprobante').name]
+    ];
+    for (const [etiqueta, valor] of detalles) {
+      const grupo = document.createElement('div');
+      const termino = document.createElement('dt');
+      const definicion = document.createElement('dd');
+      termino.textContent = etiqueta;
+      definicion.textContent = valor;
+      grupo.append(termino, definicion);
+      resumen.appendChild(grupo);
+    }
+    for (const materia of elegidas) {
+      const item = document.createElement('li');
+      item.textContent = materia;
+      porId('resumen-materias').appendChild(item);
+    }
+    porId('numero').textContent = String(numero).padStart(6, '0');
+    if (vistaPrevia) URL.revokeObjectURL(vistaPrevia);
+    formulario.reset();
+    porId('inscripcion').hidden = true;
+    porId('confirmacion').hidden = false;
+    porId('titulo-confirmacion').focus();
+  }
+
+  function leerBase64(archivo) {
+    return new Promise((resolve, reject) => {
+      const lector = new FileReader();
+      lector.onload = () => resolve(String(lector.result).split(',')[1]);
+      lector.onerror = reject;
+      lector.readAsDataURL(archivo);
+    });
+  }
+
+  function consultarEstado(id) {
+    return new Promise((resolve, reject) => {
+      const callback = 'vet2027_' + crypto.randomUUID().replace(/-/g, '');
+      const url = new URL(URL_APPS_SCRIPT);
+      url.search = new URLSearchParams({ accion: 'estado', id, callback });
+      const script = document.createElement('script');
+      const finalizar = (error, datos) => {
+        clearTimeout(limite);
+        delete window[callback];
+        script.remove();
+        if (error) reject(error);
+        else resolve(datos);
+      };
+      const limite = setTimeout(() => finalizar(new Error('La consulta tardó demasiado.')), 5000);
+      window[callback] = datos => finalizar(null, datos);
+      script.onload = () => {
+        if (window[callback]) finalizar(new Error('El servicio no devolvió el estado esperado.'));
+      };
+      script.onerror = () => finalizar(new Error('No se pudo consultar el estado.'));
+      script.src = url.href;
+      document.head.appendChild(script);
+    });
+  }
+
+  async function enviarInscripcion(datos) {
+    const archivo = datos.get('comprobante');
+    const contenido = Object.fromEntries(datos);
+    delete contenido.comprobante;
+    contenido.comprobanteTipo = archivo.type;
+    contenido.comprobanteBase64 = await leerBase64(archivo);
+
+    const control = new AbortController();
+    const limite = setTimeout(() => control.abort(), 45000);
+    try {
+      // La respuesta al POST puede ser opaca para GitHub Pages.
+      await fetch(URL_APPS_SCRIPT, {
+        method: 'POST',
+        mode: 'no-cors',
+        credentials: 'omit',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        signal: control.signal,
+        body: JSON.stringify(contenido)
+      });
+    } catch (_) { /* El servidor pudo haber guardado el envío antes del corte. */ }
+    finally { clearTimeout(limite); }
+
+    const fin = Date.now() + 35000;
+    while (Date.now() < fin) {
+      try {
+        const estado = await consultarEstado(contenido.solicitudId);
+        if (['listo', 'invalido', 'duplicado', 'reintentar'].includes(estado?.estado)) return estado;
+      } catch (_) { /* La consulta puede fallar transitoriamente. */ }
+      await new Promise(resolve => setTimeout(resolve, 1500));
+    }
+    return null;
+  }
+
+  formulario.addEventListener('submit', async evento => {
+    evento.preventDefault();
+    if (enviando || paso !== 2 || enviar.disabled) return;
+    const cuit = porId('cuit_origen');
+    cuit.setCustomValidity(cuitValido(cuit.value.replace(/[\s-]/g, '')) ? '' : 'Ingresá un CUIT/CUIL válido del titular de origen.');
+    const monto = porId('monto');
+    monto.setCustomValidity(/^\d+(?:\.\d{1,2})?$/.test(monto.value) ? '' : 'Ingresá un importe con hasta dos decimales.');
+    if (!formulario.reportValidity()) return;
+
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(URL_APPS_SCRIPT)) {
+      informar('El formulario todavía no está conectado a la planilla de Veterinaria 2027.', true);
+      return;
+    }
+    const id = porId('solicitudId');
+    if (!id.value) id.value = crypto.randomUUID();
+    const datos = new FormData(formulario);
+    const elegidas = materias.filter(materia => materia.checked)
+      .map(materia => materia.nextElementSibling.textContent);
+    enviando = true;
+    paneles[2].inert = true;
+    actualizarEnvio();
+    informar('Guardando la inscripción y el comprobante…');
+
+    function terminar(respuesta) {
+      enviando = false;
+      paneles[2].inert = false;
+      actualizarEnvio();
+      if (respuesta?.estado === 'listo' && Number.isSafeInteger(respuesta.numero) && respuesta.numero > 0) {
+        mostrarConfirmacion(respuesta.numero, datos, elegidas);
+      } else {
+        informar(respuesta?.mensaje || 'No se pudo confirmar la inscripción. Podés reintentar con los mismos datos.', true);
+        porId('mensaje').focus();
+      }
+    }
+    let respuesta;
+    try {
+      respuesta = await enviarInscripcion(datos);
+    } catch (_) { /* El archivo no se pudo leer. Los datos quedan en pantalla. */ }
+    terminar(respuesta);
+  });
+</script>
+</body>
+</html>
